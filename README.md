@@ -1,8 +1,8 @@
-# PathReady for Windows
+# PathReady — SharePoint and OneDrive migration preflight
 
-A read-only PowerShell preflight for a local archive headed to SharePoint Online or OneDrive. Pass the folder you plan to upload and its intended destination. The script reports paths and names worth reviewing before you move anything. No sign-in, dependencies, or network requests.
+Start with a read-only PowerShell check for the 400-character decoded SharePoint and OneDrive path limit and common invalid names. Point it at a local archive and a planned destination. The script reports what to review before upload and needs no Microsoft 365 sign-in.
 
-[PathReady](https://enlightpixel.com/products/pathready) · [Official downloads](https://enlightpixel.com/products/pathready/download) · [EnlightPixel](https://enlightpixel.com/)
+[PathReady for Windows 11](https://enlightpixel.com/products/pathready) · [Free app download](https://enlightpixel.com/products/pathready/download) · [EnlightPixel](https://enlightpixel.com/)
 
 ## Run it
 
@@ -20,7 +20,9 @@ Enter a decoded server-relative destination, including the site and library. Use
 
 This preflight does not verify tenant permissions, destination names independently of local entries, sync-client limits, or upload success. Review Microsoft’s current service rules before migration. [Microsoft naming and path limits](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint)
 
-PathReady adds a reviewable rename plan, a separate verified copy, and a handoff report. The PowerShell script is MIT-licensed.
+### Why can a path pass the cloud check and still fail on Windows?
+
+The Windows path includes your local sync root. A desktop app with a shorter path limit may fail to open a file even when its decoded cloud path is under 400 characters. PathReady offers an optional 260-character Windows compatibility check. See the [Copilot and SharePoint pre-migration audit guide](https://enlightpixel.com/blog/microsoft-365-copilot-sharepoint-pre-migration-audit) for the math and a separate PowerShell example.
 
 ## Compare two destinations
 
@@ -42,4 +44,12 @@ Review the remaining name changes before preparing a separate copy.
 
 ![PathReady repair plan showing original paths and proposed changes](docs/screenshots/review-repairs.png)
 
-For checker issues, include your PowerShell version, a made-up relative path, and the result you expected. Keep tenant URLs and real filenames out of public issues. For account or billing help, use [private support](https://enlightpixel.com/contact).
+### Can I scan a file share or review it for Copilot without tenant access?
+
+PathReady Free can scan local folders and readable NAS or UNC shares within its inventory limits. It can also flag large files, Outlook archives, legacy Office formats and clutter, then export its Copilot and Migration Readiness findings in `spmt-audit.csv`. Pro stages larger verified copies to local NTFS. Commercial can stage to supported network locations and brand the handoff. Your team handles the upload.
+
+Open a [sample handoff report](https://enlightpixel.com/samples/pathready/handoff.html) and its [path-map CSV preview](https://enlightpixel.com/samples/pathready/path-map.html) to see what the app produces. See [PathReady vs. SharePoint Migration Tool](https://enlightpixel.com/compare/pathready-vs-alternatives) for where each fits in a migration.
+
+For checker issues, include your PowerShell version, a made-up relative path, and the result you expected. Keep tenant URLs and real filenames out of public issues. Send account questions to [EnlightPixel support](https://enlightpixel.com/contact).
+
+The [MIT license](LICENSE) covers the materials in this repository. The desktop app is distributed through EnlightPixel.
