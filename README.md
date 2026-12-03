@@ -12,6 +12,8 @@ Use PowerShell 7.2 or later. Save the script locally, then run:
 ./Test-M365Path.ps1 -Source 'C:\Incoming\Archive' -Destination '/sites/Operations/Shared Documents/Client archives'
 ```
 
+Use the [reproducible preflight example](examples/preflight.md) to see a real length finding and a reserved filename using one sample file.
+
 Use `-IncludeSourceFolder` if you will upload the Archive folder itself. The default models uploading its contents. Pipe results to `Export-Csv -NoTypeInformation -LiteralPath ./path-findings.csv` if you want a shareable report. Review it before sharing because it contains relative filenames.
 
 ## How length is measured
@@ -38,11 +40,11 @@ $source = 'C:\Incoming\Archive'
 
 In PathReady, compare a shorter destination to see which findings it resolves.
 
-![PathReady destination comparison showing the effect of a shorter folder path](docs/screenshots/compare-destinations.png)
+![PathReady destination comparison showing how a shorter library target affects path lengths](docs/screenshots/sharepoint-destination-comparison.webp)
 
 Review the remaining name changes before preparing a separate copy.
 
-![PathReady repair plan showing original paths and proposed changes](docs/screenshots/review-repairs.png)
+![PathReady repair review showing original names and proposed changes before staging](docs/screenshots/path-repair-review.webp)
 
 ### Can I scan a file share or review it for Copilot without tenant access?
 
@@ -52,4 +54,4 @@ Open a [sample handoff report](https://enlightpixel.com/samples/pathready/handof
 
 For checker issues, include your PowerShell version, a made-up relative path, and the result you expected. Keep tenant URLs and real filenames out of public issues. Send account questions to [EnlightPixel support](https://enlightpixel.com/contact).
 
-The [MIT license](LICENSE) covers the materials in this repository. The desktop app is distributed through EnlightPixel.
+See [LICENSE](LICENSE) for MIT terms and [NOTICE](NOTICE.md) for what they cover.
